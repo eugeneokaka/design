@@ -1,0 +1,97 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap');
+.cbs-festive-bar{
+  width:100%;
+  box-sizing:border-box;
+  background:#B51A60;
+  color:#FFFAF4;
+  font-family:'Nunito Sans','Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+.cbs-festive-bar *{box-sizing:border-box}
+.cbs-festive-bar__inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:18px;padding:12px 24px;
+  max-width:1400px;margin:0 auto;
+}
+.cbs-festive-bar__left{
+  display:flex;align-items:center;gap:10px;min-width:0;
+}
+.cbs-festive-bar__icon{
+  width:20px;height:20px;flex:0 0 auto;color:#FFFAF4;
+}
+.cbs-festive-bar__text{
+  margin:0;font-size:15px;font-weight:600;line-height:1.35;
+  letter-spacing:.1px;color:#FFFAF4;
+}
+.cbs-festive-bar__dot{margin:0 7px;opacity:.6}
+.cbs-festive-bar__right{
+  display:flex;align-items:center;gap:18px;flex:0 0 auto;
+}
+.cbs-festive-bar__link{
+  color:#FFFAF4;font-size:15px;font-weight:800;
+  text-decoration:underline !important;
+  text-decoration-line:underline !important;
+  text-underline-offset:3px;
+  text-decoration-thickness:2px;white-space:nowrap;
+}
+.cbs-festive-bar__link:hover{opacity:.85}
+.cbs-festive-bar__close{
+  display:flex;align-items:center;justify-content:center;
+  background:none;border:none;padding:4px;margin:0;
+  color:#FFFAF4;cursor:pointer;opacity:.9;line-height:1;
+}
+.cbs-festive-bar__close:hover{opacity:1}
+.cbs-festive-bar__close svg{width:18px;height:18px;display:block}
+@media(max-width:820px){
+  .cbs-festive-bar__inner{padding:10px 16px;gap:10px}
+  .cbs-festive-bar__text{font-size:13px}
+  .cbs-festive-bar__link{font-size:13px}
+}
+@media(max-width:600px){
+  .cbs-festive-bar__inner{flex-wrap:wrap;justify-content:center;text-align:center}
+  .cbs-festive-bar__left{flex:1 1 100%;justify-content:center}
+  .cbs-festive-bar__icon{display:none}
+  .cbs-festive-bar__text{font-size:12.5px}
+  .cbs-festive-bar__dot{display:none}
+  .cbs-festive-bar__right{justify-content:center}
+  .cbs-festive-bar__link{font-size:12.5px}
+}
+</style>
+
+<div class="cbs-festive-bar" id="cbsFestiveBar">
+  <div class="cbs-festive-bar__inner">
+    <div class="cbs-festive-bar__left">
+      <svg class="cbs-festive-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="8" width="18" height="4" rx="1"/>
+        <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/>
+        <path d="M12 8v13"/>
+        <path d="M12 8S10.5 3 7.5 4.5 9 8 12 8z"/>
+        <path d="M12 8s1.5-5 4.5-3.5S15 8 12 8z"/>
+      </svg>
+      <p class="cbs-festive-bar__text">
+        Christmas Festive 5K Bundle
+        <span class="cbs-festive-bar__dot">&middot;</span>
+        Save up to 20% on newborn baby package
+        <span class="cbs-festive-bar__dot">&middot;</span>
+        Same-day CBD dispatch
+      </p>
+    </div>
+    <div class="cbs-festive-bar__right">
+      <a class="cbs-festive-bar__link" href="#" onclick="return false;">Open Festive Offer</a>
+      <button class="cbs-festive-bar__close" type="button" aria-label="Close banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var bar = document.getElementById('cbsFestiveBar');
+  if (!bar) return;
+  var btn = bar.querySelector('.cbs-festive-bar__close');
+  if (btn) btn.addEventListener('click', function(){ bar.style.display = 'none'; });
+})();
+</script>

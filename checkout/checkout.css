@@ -1,0 +1,576 @@
+/* ==========================================================================
+   CuteBabyShop — WooCommerce Checkout Styling
+   --------------------------------------------------------------------------
+   Brand palette
+   #FFFAF4 cream   · #07384C ink     · #B51A60 pink
+   #D9252A red     · #E4D9CF sand    · #566775 muted
+   #FFF0F3 blush   · #173D5B ink-hover · #B91C22 red-hover
+
+   Works with the classic WooCommerce checkout shortcode DOM
+   ([woocommerce_checkout]) and the included checkout.html preview.
+   ========================================================================== */
+
+:root {
+  --cb-cream: #FFFAF4;
+  --cb-ink: #07384C;
+  --cb-ink-hover: #173D5B;
+  --cb-red: #D9252A;
+  --cb-red-hover: #B91C22;
+  --cb-pink: #B51A60;
+  --cb-sand: #E4D9CF;
+  --cb-muted: #566775;
+  --cb-blush: #FFF0F3;
+  --cb-green: #1F9D55;
+  --cb-radius: 12px;
+  --cb-radius-sm: 6px;
+  --cb-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --cb-font: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* ==========================================================================
+   1. Preview page shell  (safe to remove on the live site)
+   ========================================================================== */
+.cb-checkout-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+  font-family: var(--cb-font);
+  color: var(--cb-ink);
+  background: #ffffff;
+}
+
+.cb-checkout-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cb-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cb-ink);
+  text-decoration: none;
+}
+.cb-back:hover { text-decoration: underline; }
+.cb-back svg { width: 14px; height: 14px; }
+
+.cb-secure {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--cb-muted);
+}
+.cb-secure svg { width: 14px; height: 14px; color: var(--cb-ink); }
+
+/* ==========================================================================
+   2. Checkout layout  →  left form / right sticky summary
+   ========================================================================== */
+form.woocommerce-checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "customer review-heading"
+    "customer review";
+  column-gap: 32px;
+  row-gap: 16px;
+  align-items: start;
+
+  font-family: var(--cb-font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cb-ink);
+}
+
+.woocommerce-checkout #customer_details { grid-area: customer; min-width: 0; float: none; width: auto; }
+.woocommerce-checkout #order_review_heading { grid-area: review-heading; }
+.woocommerce-checkout #order_review {
+  grid-area: review;
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+  float: none;
+  width: auto;
+}
+
+/* Neutralise WooCommerce column floats */
+.woocommerce-checkout .col2-set::after { content: ""; display: table; clear: both; }
+.woocommerce-checkout .col2-set .col-1,
+.woocommerce-checkout .col2-set .col-2 {
+  float: none;
+  width: 100%;
+}
+
+/* ==========================================================================
+   3. Cards & section headings
+   ========================================================================== */
+.woocommerce-checkout .woocommerce-billing-fields,
+.woocommerce-checkout .woocommerce-shipping-fields,
+.woocommerce-checkout .woocommerce-additional-fields {
+  background: #ffffff;
+  border: 1px solid var(--cb-sand);
+  border-radius: var(--cb-radius);
+  padding: 22px 24px;
+  margin: 0 0 20px;
+}
+
+.woocommerce-checkout .woocommerce-billing-fields > h3,
+.woocommerce-checkout .woocommerce-shipping-fields > h3,
+.woocommerce-checkout .woocommerce-additional-fields > h3,
+.woocommerce-checkout #order_review_heading {
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--cb-ink);
+}
+
+.woocommerce-checkout .cb-optional {
+  font-weight: 400;
+  color: var(--cb-muted);
+}
+
+/* ==========================================================================
+   4. Form fields
+   ========================================================================== */
+.woocommerce-checkout .woocommerce-billing-fields__field-wrapper,
+.woocommerce-checkout .woocommerce-shipping-fields__field-wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.woocommerce-checkout .form-row {
+  float: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.woocommerce-checkout .form-row-wide,
+.woocommerce-checkout .form-row.notes {
+  grid-column: 1 / -1;
+}
+
+.woocommerce-checkout .form-row label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--cb-muted);
+}
+
+.woocommerce-checkout .form-row .required {
+  color: var(--cb-red);
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+}
+
+.woocommerce-checkout .form-row .input-text,
+.woocommerce-checkout .form-row select,
+.woocommerce-checkout .form-row textarea {
+  width: 100%;
+  padding: 11px 13px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--cb-ink);
+  background: var(--cb-cream);
+  border: 1px solid var(--cb-sand);
+  border-radius: var(--cb-radius-sm);
+  box-shadow: none;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.woocommerce-checkout .form-row textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.woocommerce-checkout .form-row .input-text::placeholder,
+.woocommerce-checkout .form-row textarea::placeholder { color: var(--cb-muted); opacity: .85; }
+
+.woocommerce-checkout .form-row .input-text:focus,
+.woocommerce-checkout .form-row select:focus,
+.woocommerce-checkout .form-row textarea:focus {
+  border-color: var(--cb-ink);
+  box-shadow: 0 0 0 3px rgba(7, 56, 76, .08);
+}
+
+/* SelectWoo / Select2 */
+.woocommerce-checkout .select2-container .select2-selection--single {
+  height: auto;
+  padding: 10px 13px;
+  background: var(--cb-cream);
+  border: 1px solid var(--cb-sand);
+  border-radius: var(--cb-radius-sm);
+}
+.woocommerce-checkout .select2-container--default .select2-selection--single .select2-selection__rendered {
+  padding: 0;
+  margin: 0 20px 0 0;
+  line-height: 1.45;
+  font-size: 13px;
+  color: var(--cb-ink);
+}
+.woocommerce-checkout .select2-container--default .select2-selection--single .select2-selection__arrow {
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+}
+
+/* ==========================================================================
+   5. Delivery / shipping methods  (radio cards)
+   ========================================================================== */
+.woocommerce-checkout #shipping_method,
+.woocommerce-checkout .woocommerce-shipping-methods {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.woocommerce-checkout #shipping_method li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 13px 14px;
+  background: var(--cb-cream);
+  border: 1px solid var(--cb-sand);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.woocommerce-checkout #shipping_method li:hover { border-color: var(--cb-ink); }
+
+.woocommerce-checkout #shipping_method li:has(input:checked) {
+  border-color: var(--cb-ink);
+  background: rgba(255, 240, 243, .65);
+}
+
+.woocommerce-checkout #shipping_method li input {
+  flex: none;
+  margin: 3px 0 0;
+  accent-color: var(--cb-red);
+}
+
+.woocommerce-checkout #shipping_method li label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cb-ink);
+  cursor: pointer;
+}
+
+.woocommerce-checkout #shipping_method .cb-delivery-option__detail,
+.woocommerce-checkout #shipping_method li small {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--cb-muted);
+}
+
+.woocommerce-checkout #shipping_method .cb-delivery-option__fee,
+.woocommerce-checkout #shipping_method li > .amount {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--cb-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cb-ink);
+  white-space: nowrap;
+}
+
+.woocommerce-checkout #shipping_method li label .amount {
+  font-family: var(--cb-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   6. Order review / summary card
+   ========================================================================== */
+.woocommerce-checkout #order_review_heading .cb-count {
+  font-weight: 400;
+  color: var(--cb-muted);
+}
+
+.woocommerce-checkout #order_review {
+  background: #ffffff;
+  border: 1px solid var(--cb-sand);
+  border-radius: var(--cb-radius);
+  padding: 22px 24px;
+}
+
+.woocommerce-checkout .woocommerce-checkout-review-order-table {
+  width: 100%;
+  margin: 0 0 16px;
+  border: 0;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.woocommerce-checkout .woocommerce-checkout-review-order-table thead { display: none; }
+
+.woocommerce-checkout .woocommerce-checkout-review-order-table tbody td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--cb-sand);
+  vertical-align: top;
+}
+
+.woocommerce-checkout .woocommerce-checkout-review-order-table tbody td.product-total {
+  text-align: right;
+  font-family: var(--cb-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.woocommerce-checkout .woocommerce-checkout-review-order-table tfoot th,
+.woocommerce-checkout .woocommerce-checkout-review-order-table tfoot td {
+  padding: 8px 0;
+  border: 0;
+  font-size: 13px;
+  vertical-align: top;
+}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tfoot th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--cb-muted);
+}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tfoot td {
+  text-align: right;
+  font-family: var(--cb-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.woocommerce-checkout .woocommerce-checkout-review-order-table tfoot .order-total th,
+.woocommerce-checkout .woocommerce-checkout-review-order-table tfoot .order-total td {
+  padding-top: 14px;
+  border-top: 1px solid var(--cb-sand);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--cb-ink);
+}
+
+.woocommerce-checkout .woocommerce-checkout-review-order-table tfoot .order-total td .amount { color: var(--cb-ink); }
+
+.woocommerce-checkout .woocommerce-checkout-review-order-table .amount,
+.woocommerce-checkout .woocommerce-checkout-review-order-table .woocommerce-Price-amount {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Line item with thumbnail (preview helper — mirrors WooCommerce cart rows) */
+.cb-line-item { display: flex; align-items: flex-start; gap: 12px; }
+.cb-line-thumb {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border: 1px solid var(--cb-sand);
+  border-radius: 8px;
+  background: var(--cb-cream);
+}
+.cb-line-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cb-line-name { font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--cb-ink); }
+.cb-line-meta,
+.cb-line-qty { font-size: 11px; color: var(--cb-muted); }
+
+/* ==========================================================================
+   7. Payment methods
+   ========================================================================== */
+.woocommerce-checkout #payment {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.woocommerce-checkout #payment ul.wc_payment_methods {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.woocommerce-checkout #payment ul.wc_payment_methods li {
+  margin: 0;
+  padding: 13px 14px;
+  background: var(--cb-cream);
+  border: 1px solid var(--cb-sand);
+  border-radius: 10px;
+  list-style: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.woocommerce-checkout #payment ul.wc_payment_methods li:hover { border-color: var(--cb-ink); }
+
+.woocommerce-checkout #payment ul.wc_payment_methods li:has(input:checked) {
+  border-color: var(--cb-ink);
+  background: var(--cb-blush);
+}
+
+.woocommerce-checkout #payment ul.wc_payment_methods li label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cb-ink);
+  cursor: pointer;
+}
+
+.woocommerce-checkout #payment ul.wc_payment_methods li input.input-radio {
+  margin: 0;
+  accent-color: var(--cb-red);
+}
+
+.woocommerce-checkout #payment div.payment_box {
+  position: static;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid var(--cb-sand);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--cb-muted);
+}
+
+.woocommerce-checkout #payment div.payment_box::before { display: none; }
+
+.woocommerce-checkout #payment div.payment_box strong { color: var(--cb-ink); }
+.woocommerce-checkout #payment .cb-mono { font-family: var(--cb-mono); color: var(--cb-ink); }
+
+/* Disabled / unavailable method */
+.woocommerce-checkout #payment ul.wc_payment_methods li.cb-is-disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   8. Place order button
+   ========================================================================== */
+.woocommerce-checkout #payment .form-row.place-order {
+  margin: 0;
+  padding: 0;
+}
+
+.woocommerce-checkout #place_order,
+.woocommerce-checkout #payment .button.alt {
+  width: 100%;
+  margin: 0;
+  padding: 15px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: #ffffff;
+  background: var(--cb-red);
+  border: 0;
+  border-radius: var(--cb-radius-sm);
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+.woocommerce-checkout #place_order:hover,
+.woocommerce-checkout #payment .button.alt:hover {
+  background: var(--cb-red-hover);
+  color: #ffffff;
+}
+
+.woocommerce-checkout #place_order:focus-visible,
+.woocommerce-checkout #payment .button.alt:focus-visible {
+  outline: 3px solid rgba(217, 37, 42, .35);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   9. Notices
+   ========================================================================== */
+.woocommerce-checkout .woocommerce-info,
+.woocommerce-checkout .woocommerce-message,
+.woocommerce-checkout .woocommerce-error {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  background: var(--cb-cream);
+  border: 1px solid var(--cb-sand);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--cb-ink);
+  list-style: none;
+}
+.woocommerce-checkout .woocommerce-info::before,
+.woocommerce-checkout .woocommerce-message::before,
+.woocommerce-checkout .woocommerce-error::before { color: var(--cb-pink); }
+
+/* ==========================================================================
+   10. Trust row  (preview helper — add to the summary on the live site)
+   ========================================================================== */
+.cb-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--cb-muted);
+}
+
+.cb-trust span { display: inline-flex; align-items: center; gap: 5px; }
+.cb-trust svg { width: 14px; height: 14px; }
+
+/* ==========================================================================
+   11. Responsive
+   ========================================================================== */
+@media (max-width: 991px) {
+  form.woocommerce-checkout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "customer"
+      "review-heading"
+      "review";
+    row-gap: 20px;
+  }
+  .woocommerce-checkout #order_review { position: static; }
+}
+
+@media (max-width: 600px) {
+  .woocommerce-checkout .woocommerce-billing-fields,
+  .woocommerce-checkout .woocommerce-shipping-fields,
+  .woocommerce-checkout .woocommerce-additional-fields,
+  .woocommerce-checkout #order_review {
+    padding: 18px;
+  }
+
+  .woocommerce-checkout .woocommerce-billing-fields__field-wrapper,
+  .woocommerce-checkout .woocommerce-shipping-fields__field-wrapper {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .woocommerce-checkout #place_order,
+  .woocommerce-checkout #payment .button.alt {
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+}

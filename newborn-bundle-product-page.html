@@ -78,6 +78,92 @@
     .ticker-track{animation:none}
   }
 
+  /* ---------- Bundle contents slider ---------- */
+  .hero-slider{padding:22px 0 8px;background:var(--bg)}
+  .slider-head{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:12px;margin-bottom:12px;
+  }
+  .slider-head .eyebrow{
+    display:block;font-size:11.5px;font-weight:800;letter-spacing:1.4px;
+    text-transform:uppercase;color:var(--maroon);margin-bottom:3px;
+  }
+  .slider-head h2{margin:0;font-size:22px;line-height:1.2;color:var(--ink)}
+  .slider-head .count{
+    flex:0 0 auto;font-size:12px;font-weight:800;color:var(--maroon);
+    background:var(--pink-bg);border-radius:999px;padding:5px 12px;white-space:nowrap;
+  }
+  .slider{position:relative}
+  .slider-viewport{
+    overflow-x:auto;overflow-y:hidden;
+    border-radius:16px;
+    scroll-behavior:smooth;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;-ms-overflow-style:none;
+    padding-bottom:2px;
+  }
+  .slider-viewport::-webkit-scrollbar{display:none}
+  .slider-track{display:flex;gap:14px;padding:2px}
+  .item-card{
+    flex:0 0 calc((100% - 3 * 14px) / 4);
+    display:flex;flex-direction:column;min-width:0;
+    background:var(--white);border:1px solid var(--line);
+    border-radius:16px;overflow:hidden;
+    box-shadow:0 6px 18px rgba(46,31,36,.06);
+    scroll-snap-align:start;
+  }
+  .item-card-media{
+    display:flex;align-items:center;justify-content:center;
+    height:122px;
+    background:linear-gradient(135deg,var(--blush-soft),var(--blush));
+    color:var(--maroon);
+  }
+  .item-icon{
+    display:flex;align-items:center;justify-content:center;
+    width:58px;height:58px;border-radius:50%;
+    background:#fff;box-shadow:0 4px 12px rgba(143,51,74,.14);
+  }
+  .item-icon svg{width:30px;height:30px;display:block}
+  .item-card-body{padding:11px 13px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+  .item-card-body h3{
+    margin:0;font-size:14.5px;line-height:1.25;color:var(--ink);
+  }
+  .item-card-body p{
+    margin:0;font-size:12px;line-height:1.4;color:var(--muted);
+  }
+  .item-card-body .qty{
+    margin-top:auto;padding-top:8px;
+    font-size:11.5px;font-weight:800;color:var(--maroon);
+  }
+  @media(max-width:960px){
+    .item-card{flex-basis:calc((100% - 2 * 14px) / 3)}
+  }
+  @media(max-width:720px){
+    .item-card{flex-basis:calc((100% - 14px) / 2)}
+    .slider-head h2{font-size:19px}
+  }
+  .slider-arrow{
+    position:absolute;top:34%;transform:translateY(-50%);
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,.95);color:var(--ink);
+    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 12px rgba(46,31,36,.18);
+    font-size:20px;font-weight:800;line-height:1;z-index:2;cursor:pointer;
+  }
+  .slider-arrow:hover{background:#fff;color:var(--maroon)}
+  .slider-arrow.prev{left:-8px}
+  .slider-arrow.next{right:-8px}
+  .slider-dots{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;padding:14px 0 0}
+  .slider-dot{
+    width:8px;height:8px;border-radius:50%;border:none;padding:0;
+    background:#e4c7cd;cursor:pointer;transition:transform .2s,background .2s;
+  }
+  .slider-dot.active{background:var(--maroon);transform:scale(1.25)}
+  @media(prefers-reduced-motion:reduce){
+    .slider-viewport{scroll-behavior:auto}
+    .slider-dot{transition:none}
+  }
+
   /* ---------- Header ---------- */
   header.site{
     background:var(--white);
@@ -382,6 +468,159 @@
     </div>
   </div>
 </header>
+
+<!-- ============ What's inside the bundle (card slider) ============ -->
+<section class="hero-slider" aria-label="What is included in the newborn bundle">
+  <div class="wrap">
+    <div class="slider-head">
+      <div>
+        <span class="eyebrow">Everything included</span>
+        <h2>What&rsquo;s inside the bundle</h2>
+      </div>
+      <span class="count">10 items</span>
+    </div>
+    <div class="slider" id="heroSlider">
+      <div class="slider-viewport">
+        <div class="slider-track" id="sliderTrack">
+
+          <article class="item-card">
+            <div class="item-card-media">
+              <span class="item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0 6 0"/><path d="M9 3 5 5l1 4 2-1v10h8V8l2 1 1-4-4-2"/></svg>
+              </span>
+            </div>
+            <div class="item-card-body">
+              <h3>Baby Onesies</h3>
+              <p>Soft cotton bodysuits in newborn sizes.</p>
+              <span class="qty">5 pieces</span>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <div class="item-card-media">
+              <span class="item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-3 6a5 5 0 0 1-10 0z"/><path d="M9 4l3 3 3-3"/></svg>
+              </span>
+            </div>
+            <div class="item-card-body">
+              <h3>Diapers</h3>
+              <p>Absorbent newborn nappies for day and night.</p>
+              <span class="qty">1 pack</span>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <div class="item-card-media">
+              <span class="item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.5 9a3 3 0 0 1-3 2.5h-7A3 3 0 0 1 5.5 17z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+              </span>
+            </div>
+            <div class="item-card-body">
+              <h3>Baby Bath Bucket</h3>
+              <p>Compact tub for safe, easy bath time.</p>
+              <span class="qty">1 bucket</span>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <div class="item-card-media">
+              <span class="item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 6v12M17 6v12"/></svg>
+              </span>
+            </div>
+            <div class="item-card-body">
+              <h3>Baby Blanket</h3>
+              <p>Warm, breathable wrap for cozy naps.</p>
+              <span class="qty">2 pieces</span>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <div class="item-card-media">
+              <span class="item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="5"/><path d="M8 4a4 4 0 0 1 8 0"/><path d="M8 16h8"/></svg>
+              </span>
+            </div>
+            <div class="item-card-body">
+              <h3>Hooded Towel</h3>
+              <p>Gentle cotton towel with a soft hood.</p>
+              <span class="qty">1 piece</span>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <div class="item-card-media">
+              <span class="item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 3v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8z"/><path d="M9 11h6"/></svg>
+              </span>
+            </div>
+            <div class="item-card-body">
+              <h3>Feeding Bottle</h3>
+              <p>BPA-free bottle with a slow-flow teat.</p>
+              <span class="qty">1 bottle</span>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <div class="item-card-media">
+              <span class="item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6a2 2 0 0 1 4 0v3l2-2a2 2 0 0 1 3 2l-2 5-4 3-3-2-1-3z"/><path d="M8 10H6a2 2 0 0 0 0 4h2"/></svg>
+              </span>
+            </div>
+            <div class="item-card-body">
+              <h3>Mittens &amp; Booties</h3>
+              <p>Keeps tiny hands and feet warm.</p>
+              <span class="qty">2 sets</span>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <div class="item-card-media">
+              <span class="item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M7 9V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/><path d="M8 13h8"/></svg>
+              </span>
+            </div>
+            <div class="item-card-body">
+              <h3>Baby Wipes</h3>
+              <p>Fragrance-free wipes for sensitive skin.</p>
+              <span class="qty">2 packs</span>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <div class="item-card-media">
+              <span class="item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h6v11H9z"/><path d="M10 9V6h4v3"/><path d="M12 6V3h3"/><path d="M11 13h2"/></svg>
+              </span>
+            </div>
+            <div class="item-card-body">
+              <h3>Baby Wash &amp; Lotion</h3>
+              <p>Mild, tear-free wash and moisturiser.</p>
+              <span class="qty">1 set</span>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <div class="item-card-media">
+              <span class="item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="9" rx="3"/><path d="M7 9V7h10v2"/><circle cx="12" cy="13.5" r="1.5"/></svg>
+              </span>
+            </div>
+            <div class="item-card-body">
+              <h3>Changing Mat</h3>
+              <p>Wipe-clean padded mat for changes anywhere.</p>
+              <span class="qty">1 piece</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+      <button class="slider-arrow prev" aria-label="Previous items">&#8249;</button>
+      <button class="slider-arrow next" aria-label="Next items">&#8250;</button>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </div>
+</section>
 
 <div class="wrap">
   <div class="crumbs">
@@ -740,6 +979,71 @@
   document.getElementById('buyNow').addEventListener('click', function(){
     alert('Order placed: ' + qty + ' x Complete Newborn Care Bundle — ' + totalEl.textContent);
   });
+
+  /* bundle contents slider */
+  var slider = document.getElementById('heroSlider');
+  if (slider) {
+    var track = document.getElementById('sliderTrack');
+    var viewport = track.parentElement;
+    var items = track.children;
+    var dotsWrap = document.getElementById('sliderDots');
+    var nextBtn = slider.querySelector('.slider-arrow.next');
+    var prevBtn = slider.querySelector('.slider-arrow.prev');
+    var timer;
+
+    function cardStep() {
+      if (!items.length) return 0;
+      var step = items.length > 1
+        ? items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left
+        : 0;
+      return step || items[0].getBoundingClientRect().width + 14;
+    }
+    function maxScroll() { return viewport.scrollWidth - viewport.clientWidth; }
+    function smooth() {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    }
+
+    for (var i = 0; i < items.length; i++) {
+      var d = document.createElement('button');
+      d.className = 'slider-dot';
+      d.setAttribute('aria-label', 'Show item ' + (i + 1));
+      (function(n){
+        d.addEventListener('click', function(){
+          viewport.scrollTo({ left: n * cardStep(), behavior: smooth() });
+          reset();
+        });
+      })(i);
+      dotsWrap.appendChild(d);
+    }
+    var dots = dotsWrap.children;
+
+    function updateDots() {
+      var step = cardStep();
+      var active = step ? Math.round(viewport.scrollLeft / step) : 0;
+      for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('active', j === active);
+    }
+    function goNext(){ viewport.scrollBy({ left: cardStep(), behavior: smooth() }); }
+    function goPrev(){ viewport.scrollBy({ left: -cardStep(), behavior: smooth() }); }
+    function reset(){
+      clearInterval(timer);
+      timer = setInterval(function(){
+        if (viewport.scrollLeft >= maxScroll() - 2) {
+          viewport.scrollTo({ left: 0, behavior: smooth() });
+        } else {
+          goNext();
+        }
+      }, 3000);
+    }
+
+    nextBtn.addEventListener('click', function(){ goNext(); reset(); });
+    prevBtn.addEventListener('click', function(){ goPrev(); reset(); });
+    viewport.addEventListener('scroll', updateDots, { passive: true });
+    slider.addEventListener('mouseenter', function(){ clearInterval(timer); });
+    slider.addEventListener('mouseleave', reset);
+    window.addEventListener('resize', updateDots);
+
+    updateDots(); reset();
+  }
 
   /* FAQ accordion */
   document.querySelectorAll('.faq-q').forEach(function(q){

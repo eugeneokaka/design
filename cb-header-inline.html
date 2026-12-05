@@ -1,0 +1,252 @@
+﻿<!-- Paste this whole block into the HTML widget (cb-search widget). It loads no matter what Elementor CSS settings are. -->
+<style>
+/* =========================================================
+   Cute Baby Shop - Header Cart + Search (v4)
+   Desktop: one line, centered.
+   Mobile : smaller search + smaller cart icon so both fit
+            on the same line, centered.
+   Also fixes the container's fixed 500px mobile width.
+   ========================================================= */
+
+/* ---- 1. Row layout (outer + Elementor inner wrapper) ---- */
+.cb-header-inner,
+.cb-header-inner > .e-con-inner,
+.elementor-element-c36792c,
+.elementor-element-c36792c > .e-con-inner {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;   /* desktop: centered */
+  gap: 8px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.cb-header-inner > .e-con-inner,
+.elementor-element-c36792c > .e-con-inner {
+  min-height: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+}
+
+/* ---- 2. Widgets: natural width, never stretch ---- */
+.cb-header-inner > .elementor-element,
+.cb-header-inner > .elementor-widget,
+.cb-header-inner > .e-con-inner > .elementor-element,
+.cb-header-inner > .e-con-inner > .elementor-widget,
+.elementor-element-c36792c > .elementor-element,
+.elementor-element-c36792c > .elementor-widget,
+.elementor-element-c36792c > .e-con-inner > .elementor-element,
+.elementor-element-c36792c > .e-con-inner > .elementor-widget {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* ---- 3. Search (desktop width) ---- */
+.cb-header-inner .cb-search,
+.elementor-element-c36792c .cb-search {
+  order: 1 !important;
+  flex: 0 1 220px !important;
+  width: 220px !important;
+  max-width: 220px !important;
+  min-width: 0 !important;
+}
+
+.cb-header-inner .cb-search .elementor-widget-container,
+.elementor-element-c36792c .cb-search .elementor-widget-container {
+  width: 100% !important;
+}
+
+.cb-header-inner .cb-search form,
+.elementor-element-c36792c .cb-search form {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  margin: 0;
+}
+
+.cb-header-inner .cb-search input:not([type="hidden"]),
+.elementor-element-c36792c .cb-search input:not([type="hidden"]) {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 38px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid #eedcd8;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 13.5px;
+  color: #332429;
+}
+
+.cb-header-inner .cb-search input:not([type="hidden"]):focus,
+.elementor-element-c36792c .cb-search input:not([type="hidden"]):focus {
+  outline: none;
+  border-color: #8f334a;
+  box-shadow: 0 0 0 3px rgba(143, 51, 74, .12);
+}
+
+.cb-header-inner .cb-search button,
+.elementor-element-c36792c .cb-search button {
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 999px;
+  background: #8f334a;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cb-header-inner .cb-search button:hover,
+.elementor-element-c36792c .cb-search button:hover {
+  background: #7c2b40;
+}
+
+/* ---- 4. Cart ---- */
+.cb-header-inner .cb-live-cart,
+.elementor-element-c36792c .cb-live-cart {
+  order: 2 !important;
+  flex: 0 0 auto !important;
+}
+
+.cb-header-inner .cb-live-cart .elementor-menu-cart__toggle_button,
+.elementor-element-c36792c .cb-live-cart .elementor-menu-cart__toggle_button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* ---- 5. Account + empty spacer ---- */
+.cb-header-inner .cb-account,
+.elementor-element-c36792c .cb-account {
+  order: 3 !important;
+  flex: 0 0 auto !important;
+}
+
+.cb-header-inner .cb-account p,
+.elementor-element-c36792c .cb-account p {
+  margin: 0;
+  line-height: 1;
+}
+
+.cb-header-inner .cb-account a,
+.elementor-element-c36792c .cb-account a {
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.cb-header-inner .cb-cart-slot,
+.elementor-element-c36792c .cb-cart-slot {
+  display: none !important;
+}
+
+/* =========================================================
+   MOBILE: shrink search + cart icon so they fit one line
+   ========================================================= */
+@media (max-width: 767px) {
+
+  .cb-header-inner,
+  .cb-header-inner > .e-con-inner,
+  .elementor-element-c36792c,
+  .elementor-element-c36792c > .e-con-inner {
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    /* overrides the container's fixed width_mobile:500px */
+    width: auto !important;
+    max-width: 100% !important;
+  }
+
+  /* smaller search */
+  .cb-header-inner .cb-search,
+  .elementor-element-c36792c .cb-search {
+    order: 1 !important;
+    flex: 0 1 150px !important;
+    width: 150px !important;
+    max-width: 150px !important;
+    min-width: 0 !important;
+  }
+
+  .cb-header-inner .cb-search form,
+  .elementor-element-c36792c .cb-search form {
+    gap: 4px;
+  }
+
+  .cb-header-inner .cb-search input:not([type="hidden"]),
+  .elementor-element-c36792c .cb-search input:not([type="hidden"]) {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .cb-header-inner .cb-search button,
+  .elementor-element-c36792c .cb-search button {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+
+  /* smaller cart button + icon */
+  .cb-header-inner .cb-live-cart .elementor-menu-cart__toggle_button,
+  .elementor-element-c36792c .cb-live-cart .elementor-menu-cart__toggle_button {
+    padding: 5px 7px !important;
+    gap: 4px !important;
+    font-size: 11px !important;
+  }
+
+  .cb-header-inner .cb-live-cart .elementor-button-text,
+  .elementor-element-c36792c .cb-live-cart .elementor-button-text {
+    font-size: 11px !important;
+    line-height: 1 !important;
+  }
+
+  .cb-header-inner .cb-live-cart .elementor-button-icon svg,
+  .elementor-element-c36792c .cb-live-cart .elementor-button-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .cb-header-inner .cb-live-cart .elementor-button-icon-qty,
+  .elementor-element-c36792c .cb-live-cart .elementor-button-icon-qty {
+    min-width: 14px !important;
+    height: 14px !important;
+    font-size: 9px !important;
+    line-height: 14px !important;
+  }
+
+  /* account takes too much room on phones */
+  .cb-header-inner .cb-account,
+  .elementor-element-c36792c .cb-account {
+    display: none !important;
+  }
+}
+
+/* very small phones: hide the cart price text */
+@media (max-width: 400px) {
+  .cb-header-inner .cb-search,
+  .elementor-element-c36792c .cb-search {
+    flex: 0 1 125px !important;
+    width: 125px !important;
+    max-width: 125px !important;
+  }
+
+  .cb-header-inner .cb-live-cart .elementor-button-text,
+  .elementor-element-c36792c .cb-live-cart .elementor-button-text {
+    display: none !important;
+  }
+}
+
+</style>

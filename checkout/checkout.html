@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — CuteBabyShop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+<div class="cb-checkout-page">
+
+  <!-- Express checkout top row -->
+  <div class="cb-checkout-topbar">
+    <a class="cb-back" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      Back to Shop
+    </a>
+    <div class="cb-secure">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      1-Step Kenyan Express Checkout · No Account Required
+    </div>
+  </div>
+
+  <div class="woocommerce">
+
+    <form name="checkout" method="post" class="checkout woocommerce-checkout" action="#" enctype="multipart/form-data" novalidate>
+
+      <!-- LEFT COLUMN ------------------------------------------------------ -->
+      <div class="col2-set" id="customer_details">
+
+        <div class="col-1">
+
+          <!-- 1. Contact -->
+          <div class="woocommerce-billing-fields">
+            <h3>1. Your Contact Details</h3>
+            <div class="woocommerce-billing-fields__field-wrapper">
+
+              <p class="form-row form-row-first validate-required" id="billing_first_name_field">
+                <label for="billing_first_name">Full name&nbsp;<abbr class="required" title="required">*</abbr></label>
+                <input type="text" class="input-text" name="billing_first_name" id="billing_first_name" placeholder="e.g. Faith Wanjiku" autocomplete="given-name">
+              </p>
+
+              <p class="form-row form-row-last validate-required validate-phone" id="billing_phone_field">
+                <label for="billing_phone">M-Pesa / call phone&nbsp;<abbr class="required" title="required">*</abbr></label>
+                <input type="tel" class="input-text" name="billing_phone" id="billing_phone" placeholder="+254 712 345 678" autocomplete="tel">
+              </p>
+
+              <p class="form-row form-row-wide validate-required validate-email" id="billing_email_field">
+                <label for="billing_email">Email address&nbsp;<abbr class="required" title="required">*</abbr></label>
+                <input type="email" class="input-text" name="billing_email" id="billing_email" placeholder="you@example.com" autocomplete="email">
+              </p>
+
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-2">
+
+          <!-- 2. Delivery / pickup -->
+          <div class="woocommerce-shipping-fields">
+            <h3>2. Delivery or Shop Pickup</h3>
+
+            <ul id="shipping_method" class="woocommerce-shipping-methods">
+
+              <li>
+                <input type="radio" name="shipping_method[0]" id="shipping_method_0_cbd" value="cbd_free" class="shipping_method">
+                <label for="shipping_method_0_cbd">
+                  <span>Nairobi CBD Same-Day</span>
+                  <span class="cb-delivery-option__detail">Free delivery for orders before 12pm</span>
+                </label>
+                <span class="cb-delivery-option__fee">Free</span>
+              </li>
+
+              <li>
+                <input type="radio" name="shipping_method[0]" id="shipping_method_0_rider" value="nairobi_rider" class="shipping_method" checked>
+                <label for="shipping_method_0_rider">
+                  <span>Nairobi Estates Rider</span>
+                  <span class="cb-delivery-option__detail">Same-day doorstep delivery (Westlands, Kilimani, South B/C, Kasarani) · Pay on Delivery eligible</span>
+                </label>
+                <span class="cb-delivery-option__fee">KSH 250.00</span>
+              </li>
+
+              <li>
+                <input type="radio" name="shipping_method[0]" id="shipping_method_0_agro" value="agro_pickup" class="shipping_method">
+                <label for="shipping_method_0_agro">
+                  <span>Pickup: Town (Agro House)</span>
+                  <span class="cb-delivery-option__detail">Moi Avenue, Agro House, 3rd Floor Room 9 · Ready in 2 hrs</span>
+                </label>
+                <span class="cb-delivery-option__fee">Free</span>
+              </li>
+
+              <li>
+                <input type="radio" name="shipping_method[0]" id="shipping_method_0_rongai" value="rongai_pickup" class="shipping_method">
+                <label for="shipping_method_0_rongai">
+                  <span>Pickup: Ongata Rongai Shop</span>
+                  <span class="cb-delivery-option__detail">Next to Equity Bank · Mon–Sat 8am–8:30pm, Sun 9am–7pm</span>
+                </label>
+                <span class="cb-delivery-option__fee">Free</span>
+              </li>
+
+              <li>
+                <input type="radio" name="shipping_method[0]" id="shipping_method_0_upcountry" value="upcountry" class="shipping_method">
+                <label for="shipping_method_0_upcountry">
+                  <span>Upcountry Courier (G4S / Wells Fargo)</span>
+                  <span class="cb-delivery-option__detail">1–2 business days across Kenya (Mombasa, Kisumu, Nakuru, Eldoret)</span>
+                </label>
+                <span class="cb-delivery-option__fee">KSH 450.00</span>
+              </li>
+
+            </ul>
+
+            <p class="form-row form-row-wide validate-required" id="billing_address_1_field">
+              <label for="billing_address_1">Building / street / estate / upcountry town&nbsp;<abbr class="required" title="required">*</abbr></label>
+              <input type="text" class="input-text" name="billing_address_1" id="billing_address_1" placeholder="e.g. Kimathi Street, Eagle House 2nd Flr / Kilimani Wood Ave" autocomplete="address-line1">
+            </p>
+          </div>
+
+          <!-- Order notes -->
+          <div class="woocommerce-additional-fields">
+            <h3>Order notes <span class="cb-optional">(optional)</span></h3>
+            <div class="woocommerce-additional-fields__field-wrapper">
+              <p class="form-row notes" id="order_comments_field">
+                <label for="order_comments">Notes about your order, e.g. special delivery instructions</label>
+                <textarea name="order_comments" class="input-text" id="order_comments" rows="3" placeholder="Landmark, gate colour, or gift note…"></textarea>
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN ----------------------------------------------------- -->
+      <h3 id="order_review_heading">Order Summary <span class="cb-count">(1 item)</span></h3>
+
+      <div id="order_review" class="woocommerce-checkout-review-order">
+
+        <table class="shop_table woocommerce-checkout-review-order-table">
+          <thead>
+            <tr>
+              <th class="product-name">Product</th>
+              <th class="product-total">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="cart_item">
+              <td class="product-name">
+                <span class="cb-line-item">
+                  <img class="cb-line-thumb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112'%3E%3Crect width='112' height='112' rx='8' fill='%23FFFAF4'/%3E%3Ccircle cx='56' cy='46' r='18' fill='%23E4D9CF'/%3E%3Cpath d='M28 92c0-16 12-26 28-26s28 10 28 26z' fill='%23E4D9CF'/%3E%3C/svg%3E" alt="">
+                  <span class="cb-line-body">
+                    <span class="cb-line-name">Girls’ Knit Cardigans – New Designs (0–3 Years)</span>
+                    <span class="cb-line-meta">Grey Floral Lace-Collar · 6–12 Months</span>
+                    <span class="cb-line-qty">Qty 1</span>
+                  </span>
+                </span>
+              </td>
+              <td class="product-total">
+                <span class="woocommerce-Price-amount amount"><bdi>KSH&nbsp;900.00</bdi></span>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="cart-subtotal">
+              <th>Subtotal</th>
+              <td><span class="woocommerce-Price-amount amount"><bdi>KSH&nbsp;900.00</bdi></span></td>
+            </tr>
+            <tr class="woocommerce-shipping-totals shipping">
+              <th>Nairobi Estates Rider</th>
+              <td data-title="Shipping"><span class="woocommerce-Price-amount amount"><bdi>KSH&nbsp;250.00</bdi></span></td>
+            </tr>
+            <tr class="order-total">
+              <th>Total</th>
+              <td><strong><span class="woocommerce-Price-amount amount"><bdi>KSH&nbsp;1,150.00</bdi></span></strong></td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <!-- Payment -->
+        <div id="payment" class="woocommerce-checkout-payment">
+
+          <ul class="wc_payment_methods payment_methods methods">
+
+            <li class="wc_payment_method payment_method_mpesa">
+              <input id="payment_method_mpesa" type="radio" class="input-radio" name="payment_method" value="mpesa" checked>
+              <label for="payment_method_mpesa">M-Pesa STK Push</label>
+              <div class="payment_box payment_method_mpesa">
+                <p>Clicking complete order sends an <strong>M-Pesa STK prompt</strong> directly to <span class="cb-mono">+254 712 345 678</span> for <strong class="cb-mono">KSH 1,150.00</strong>.</p>
+              </div>
+            </li>
+
+            <li class="wc_payment_method payment_method_cod">
+              <input id="payment_method_cod" type="radio" class="input-radio" name="payment_method" value="cod">
+              <label for="payment_method_cod">Pay on Delivery</label>
+              <div class="payment_box payment_method_cod" style="display:none">
+                <p><strong>Nairobi Estates Rider Pay on Delivery:</strong> pay KSH 1,150.00 via cash or M-Pesa Till when your rider arrives.</p>
+              </div>
+            </li>
+
+            <li class="wc_payment_method payment_method_card">
+              <input id="payment_method_card" type="radio" class="input-radio" name="payment_method" value="card">
+              <label for="payment_method_card">Card / PayPal</label>
+              <div class="payment_box payment_method_card" style="display:none">
+                <p>Pay securely with Visa, Mastercard or PayPal.</p>
+              </div>
+            </li>
+
+          </ul>
+
+          <div class="form-row place-order">
+            <button type="submit" class="button alt" name="woocommerce_checkout_place_order" id="place_order" value="Pay KSH 1,150.00 with M-Pesa">Pay KSH 1,150.00 with M-Pesa</button>
+          </div>
+
+        </div>
+
+        <div class="cb-trust">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Agro House &amp; Rongai Pickup
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l1.5-5h13L20 10"/><path d="M4 10h16v10H4z"/><path d="M9 20v-5h6v5"/></svg>
+            Trusted Kenya Store
+          </span>
+        </div>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+  // Preview only: stop the demo form from navigating away.
+  document.querySelector('.woocommerce-checkout').addEventListener('submit', function (e) {
+    e.preventDefault();
+  });
+</script>
+
+</body>
+</html>

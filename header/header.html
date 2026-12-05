@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storefront Top Bar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: #fff;
+    color: #07384C;
+  }
+
+  /* ---------- Storefront Top Bar ---------- */
+  .store-topbar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 14px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #E4D9CF;
+  }
+
+  .store-topbar__left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .store-logo {
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #07384C;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color .15s ease;
+  }
+  .store-logo:hover { color: #B51A60; }
+
+  .store-nav {
+    display: none;
+    align-items: center;
+    gap: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #566775;
+  }
+
+  .store-nav a {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color .15s ease;
+  }
+  .store-nav a:hover { color: #07384C; }
+  .store-nav a.is-active { color: #07384C; font-weight: 600; }
+
+  .store-topbar__right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    width: 100%;
+    max-width: 512px;
+  }
+
+  .store-search {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    gap:4px
+  }
+
+  .store-search__icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    width: 15px;
+    height: 15px;
+    transform: translateY(-50%);
+    color: #566775;
+    pointer-events: none;
+  }
+
+  .store-search__input {
+    width: 100%;
+    padding: 10px 14px 10px 44px;
+    font-family: inherit;
+    font-size: 12px;
+    color: #07384C;
+    background: #FFFAF4;
+    border: 1px solid #E4D9CF;
+    border-radius: 6px;
+    outline: none;
+  }
+  .store-search__input::placeholder { color: #566775; }
+  .store-search__input:focus { border-color: #07384C; }
+
+  .screen-reader-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .store-bag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    background: #07384C;
+    border: 0;
+    border-radius: 6px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+  .store-bag:hover { background: #173D5B; }
+
+  .store-bag__icon { width: 14px; height: 14px; }
+
+  .store-bag__subtotal {
+    padding-left: 8px;
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 768px) {
+    .store-topbar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .store-nav { display: flex; }
+  }
+
+  /* ---------- Category strip ---------- */
+  .store-cats {
+    padding: 12px 20px;
+    background: #FFFAF4;
+    border-bottom: 1px solid #E4D9CF;
+  }
+
+  .store-cats__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .store-cats__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .store-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: 12px;
+    color: #566775;
+  }
+  .store-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .store-breadcrumb a:hover {
+    color: #07384C;
+    text-decoration: underline;
+  }
+  .store-breadcrumb__sep {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    opacity: .65;
+  }
+  .store-breadcrumb__current {
+    min-width: 0;
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #07384C;
+    font-weight: 600;
+  }
+
+  .store-cats__all {
+    flex: none;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #B51A60;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .store-cats__all:hover { text-decoration: underline; }
+
+  .store-cats__list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0 0 2px;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .store-cats__list::-webkit-scrollbar { display: none; }
+  .store-cats__list li { flex: 0 0 auto; }
+
+  .store-cat {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    color: #07384C;
+    background: #ffffff;
+    border: 1px solid #E4D9CF;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .store-cat:hover {
+    color: #B51A60;
+    border-color: #B51A60;
+  }
+  .store-cat.is-active {
+    color: #ffffff;
+    background: #07384C;
+    border-color: #07384C;
+  }
+
+  @media (min-width: 768px) {
+    .store-cats__list {
+      flex-wrap: wrap;
+      overflow: visible;
+      padding-bottom: 0;
+    }
+    .store-breadcrumb__current { max-width: 360px; }
+  }
+
+  /* ---------- Mobile categories menu ---------- */
+  .store-mobile-menu {
+    background: #FFFAF4;
+    border-bottom: 1px solid #E4D9CF;
+  }
+  .store-mobile-menu[hidden] { display: none; }
+  .store-mobile-menu__inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 14px 20px 18px;
+  }
+  .store-mobile-menu__title {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #B51A60;
+  }
+  .store-mobile-menu__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .store-mobile-menu__list a {
+    display: block;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #07384C;
+    background: #ffffff;
+    border: 1px solid #E4D9CF;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .store-mobile-menu__list a:hover,
+  .store-mobile-menu__list a:active {
+    color: #B51A60;
+    border-color: #B51A60;
+  }
+
+  @media (min-width: 768px) {
+    .store-cats__all { display: none; }
+    .store-mobile-menu { display: none !important; }
+  }
+
+  @media (max-width: 767px) {
+    .store-cats__list { display: none; }
+
+    .store-topbar__right {
+      gap: 8px;
+      max-width: none;
+    }
+    .store-search { flex: 1 1 auto; }
+    .store-bag {
+      padding: 10px 12px;
+      gap: 6px;
+    }
+    .store-bag__subtotal { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Storefront Top Bar -->
+  <div class="store-topbar">
+    <div class="store-topbar__left">
+      <a class="store-logo" href="#">CuteBabyShop.co.ke</a>
+
+      <nav class="store-nav" aria-label="Store sections">
+        <a href="#" class="is-active">Shop All (372)</a>
+        <a href="#">Girls' Knit Cardigans</a>
+        <a href="#">Checkout</a>
+      </nav>
+    </div>
+
+    <div class="store-topbar__right">
+      <form class="store-search" role="search" method="get" action="https://cutebabyshop.co.ke/" aria-label="Search products">
+        <label class="screen-reader-text" for="cb-product-search">Search products</label>
+        <svg class="store-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M21 21l-4.3-4.3"/>
+        </svg>
+        <input class="store-search__input" id="cb-product-search" type="search" name="s" placeholder="Search 372 baby essentials..." aria-label="Search products">
+        <input type="hidden" name="post_type" value="product">
+        <button type="submit" class="screen-reader-text">Search</button>
+      </form>
+
+      <button class="store-bag" type="button">
+        <svg class="store-bag__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 8h12l1 12H5z"/>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+        <span>Bag (1)</span>
+        <span class="store-bag__subtotal">KSH 900.00</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Category strip -->
+  <div class="store-cats">
+    <div class="store-cats__inner">
+      <div class="store-cats__head">
+        <nav class="store-breadcrumb" aria-label="Breadcrumb">
+          <a href="#">Shop</a>
+          <svg class="store-breadcrumb__sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          <a href="#">Baby Clothing</a>
+          <svg class="store-breadcrumb__sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          <span class="store-breadcrumb__current">Girls' Knit Cardigans &ndash; New Designs</span>
+        </nav>
+        <button class="store-cats__all" type="button" aria-expanded="false" aria-controls="storeMobileMenu">View all categories</button>
+      </div>
+
+      <ul class="store-cats__list">
+        <li><a class="store-cat is-active" href="#">All</a></li>
+        <li><a class="store-cat" href="#">Baby Clothing</a></li>
+        <li><a class="store-cat" href="#">Feeding</a></li>
+        <li><a class="store-cat" href="#">Travel</a></li>
+        <li><a class="store-cat" href="#">Bath &amp; Rest</a></li>
+        <li><a class="store-cat" href="#">Linen &amp; Warmth</a></li>
+        <li><a class="store-cat" href="#">For Mum</a></li>
+        <li><a class="store-cat" href="#">Baby Gifts</a></li>
+        <li><a class="store-cat" href="#">Bundles</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Mobile categories menu -->
+  <div class="store-mobile-menu" id="storeMobileMenu" hidden>
+    <div class="store-mobile-menu__inner">
+      <p class="store-mobile-menu__title">Shop by category</p>
+      <ul class="store-mobile-menu__list">
+        <li><a href="#">All</a></li>
+        <li><a href="#">Baby Clothing</a></li>
+        <li><a href="#">Feeding</a></li>
+        <li><a href="#">Travel</a></li>
+        <li><a href="#">Bath &amp; Rest</a></li>
+        <li><a href="#">Linen &amp; Warmth</a></li>
+        <li><a href="#">For Mum</a></li>
+        <li><a href="#">Baby Gifts</a></li>
+        <li><a href="#">Bundles</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    var btn = document.querySelector('.store-cats__all');
+    var menu = document.getElementById('storeMobileMenu');
+    if (!btn || !menu) return;
+
+    function setOpen(open) {
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Hide categories' : 'View all categories';
+    }
+
+    btn.addEventListener('click', function(){ setOpen(menu.hidden); });
+
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') setOpen(false);
+    });
+
+    window.addEventListener('resize', function(){
+      if (window.innerWidth >= 768) setOpen(false);
+    });
+  })();
+  </script>
+
+</body>
+</html>
