@@ -229,12 +229,13 @@ form.checkout.woocommerce-checkout .woocommerce-additional-fields:not(:has(.form
   display: none !important;
 }
 
-form.checkout.woocommerce-checkout .cb-delivery-card #billing_city_field {
-  margin: 0 0 14px !important;
-}
-
 form.checkout.woocommerce-checkout .cb-delivery-card #billing_address_1_field {
   margin-top: 14px !important;
+}
+
+/* Delivery cost is charged as a fee, so the native shipping row stays hidden. */
+form.checkout.woocommerce-checkout .woocommerce-shipping-totals {
+  display: none !important;
 }
 
 form.checkout.woocommerce-checkout .woocommerce-shipping-totals .cb-ship-fee {
