@@ -300,6 +300,129 @@
       font-size: 12px;
     }
 
+    #cbs-product .cbs-related {
+      margin-top: 28px;
+      border-top: 1px solid var(--cbs-sand);
+      padding-top: 24px;
+    }
+
+    #cbs-product .cbs-related-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    #cbs-product .cbs-related-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--cbs-navy);
+    }
+
+    #cbs-product .cbs-related-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #b51a60;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    #cbs-product .cbs-related-link:hover {
+      text-decoration: underline;
+    }
+
+    #cbs-product .cbs-related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    #cbs-product .cbs-rel-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid var(--cbs-sand);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    #cbs-product .cbs-rel-card img {
+      width: 100%;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--cbs-sand);
+      background: var(--cbs-cream);
+    }
+
+    #cbs-product .cbs-rel-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 8px;
+      padding: 12px;
+    }
+
+    #cbs-product .cbs-rel-name {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--cbs-navy);
+      text-decoration: none;
+    }
+
+    #cbs-product .cbs-rel-name:hover {
+      color: var(--cbs-red);
+    }
+
+    #cbs-product .cbs-rel-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    #cbs-product .cbs-rel-price {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--cbs-navy);
+    }
+
+    #cbs-product .cbs-rel-add {
+      border: 0;
+      background: none;
+      padding: 4px 2px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--cbs-red);
+      cursor: pointer;
+    }
+
+    #cbs-product .cbs-rel-add:hover:not(:disabled) {
+      text-decoration: underline;
+    }
+
+    #cbs-product .cbs-rel-add:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 900px) {
+      #cbs-product .cbs-related-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     .cbs-error {
       padding: 20px;
       background: #fff5f5;
@@ -373,20 +496,7 @@
         const product = await response.json();
 
         const image = product.images?.[0]?.src || '';
-        const price = product.prices;
-        const currencyPrefix = price
-            ? (price.currency_prefix || `${price.currency_symbol} `)
-            : '';
-        const minorUnit = price ? Number(price.currency_minor_unit) : 2;
-
-        const priceHTML = price
-            ? `${currencyPrefix}${(
-                Number(price.price) / Math.pow(10, minorUnit)
-              ).toLocaleString(undefined, {
-                minimumFractionDigits: minorUnit,
-                maximumFractionDigits: minorUnit
-              })}`
-            : '';
+        const priceHTML = formatPrice(product.prices);
 
         const description = product.short_description || 
             product.description || 'Discover quality products for your little one.';
@@ -481,6 +591,8 @@
 
                     </div>
                 </div>
+
+                <section id="cbs-related" class="cbs-related" aria-label="Related products" hidden></section>
             </div>
         `;
 
@@ -497,36 +609,38 @@
             });
         });
 
-        const addToCart = async (buyNow) => {
-            const quantity = Math.max(
-                1,
-                parseInt(document.getElementById('cbs-quantity').value, 10) || 1
-            );
+        const postAddToCart = async (productId, quantity) => {
+            const cartResponse = await fetch('/?wc-ajax=add_to_cart', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams({
+                    product_id: productId,
+                    quantity: quantity
+                })
+            });
 
-            const button = document.getElementById(
-                buyNow ? 'cbs-buy' : 'cbs-add'
-            );
+            const result = await cartResponse.json();
+
+            if (!cartResponse.ok || result.error) {
+                throw new Error('Unable to add product to cart.');
+            }
+
+            return result;
+        };
+
+        const handleAdd = async (button, productId, quantity, options = {}) => {
+            const buyNow = Boolean(options.buyNow);
+            const restoreLabel = options.restoreLabel || 'Add to Cart';
+
+            if (!button || button.disabled) return;
 
             button.disabled = true;
             button.textContent = 'Adding...';
 
             try {
-                const cartResponse = await fetch('/?wc-ajax=add_to_cart', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded'
-                    },
-                    body: new URLSearchParams({
-                        product_id: PRODUCT_ID,
-                        quantity: quantity
-                    })
-                });
-
-                const result = await cartResponse.json();
-
-                if (!cartResponse.ok || result.error) {
-                    throw new Error('Unable to add product to cart.');
-                }
+                await postAddToCart(productId, quantity);
 
                 if (buyNow) {
                     window.location.href = '/checkout/';
@@ -540,24 +654,139 @@
                 );
 
                 setTimeout(() => {
-                    button.textContent = 'Add to Cart';
+                    button.textContent = restoreLabel;
                     button.disabled = false;
                 }, 1800);
 
             } catch (error) {
                 alert(error.message);
                 button.disabled = false;
-                button.textContent = buyNow ? 'Buy Now →' : 'Add to Cart';
+                button.textContent = restoreLabel;
             }
         };
 
-        document.getElementById('cbs-add').addEventListener(
-            'click', () => addToCart(false)
+        const getQuantity = () => Math.max(
+            1,
+            parseInt(document.getElementById('cbs-quantity').value, 10) || 1
         );
 
-        document.getElementById('cbs-buy').addEventListener(
-            'click', () => addToCart(true)
-        );
+        document.getElementById('cbs-add').addEventListener('click', () => {
+            handleAdd(
+                document.getElementById('cbs-add'),
+                PRODUCT_ID,
+                getQuantity(),
+                { restoreLabel: 'Add to Cart' }
+            );
+        });
+
+        document.getElementById('cbs-buy').addEventListener('click', () => {
+            handleAdd(
+                document.getElementById('cbs-buy'),
+                PRODUCT_ID,
+                getQuantity(),
+                { buyNow: true, restoreLabel: 'Buy Now →' }
+            );
+        });
+
+        async function loadRelated() {
+            const section = document.getElementById('cbs-related');
+            if (!section) return;
+
+            let items = [];
+
+            try {
+                const relatedResponse = await fetch(
+                    `/wp-json/wc/store/v1/products?related=${PRODUCT_ID}&per_page=4`
+                );
+
+                if (relatedResponse.ok) {
+                    const relatedItems = await relatedResponse.json();
+                    if (Array.isArray(relatedItems)) items = relatedItems;
+                }
+            } catch (error) {
+                items = [];
+            }
+
+            const categoryId = product.categories?.[0]?.id;
+
+            if (!items.length && categoryId) {
+                try {
+                    const categoryResponse = await fetch(
+                        `/wp-json/wc/store/v1/products?category=${categoryId}&exclude=${PRODUCT_ID}&per_page=4`
+                    );
+
+                    if (categoryResponse.ok) {
+                        const categoryItems = await categoryResponse.json();
+                        if (Array.isArray(categoryItems)) items = categoryItems;
+                    }
+                } catch (error) {
+                    items = [];
+                }
+            }
+
+            items = items
+                .filter((item) =>
+                    item &&
+                    item.id !== PRODUCT_ID &&
+                    item.is_in_stock &&
+                    item.images?.[0]?.src &&
+                    item.permalink
+                )
+                .slice(0, 4);
+
+            if (!items.length) return;
+
+            const browseLink = product.categories?.[0]?.link || '/shop/';
+
+            section.innerHTML = `
+                <div class="cbs-related-head">
+                    <h2>Parents Also Pair With</h2>
+                    <a class="cbs-related-link" href="${escapeHTML(browseLink)}">Browse All Items</a>
+                </div>
+                <div class="cbs-related-grid">
+                    ${items.map((item) => {
+                        const itemImage = item.images?.[0];
+                        const itemPrice = formatPrice(item.prices);
+
+                        return `
+                            <article class="cbs-rel-card">
+                                <a href="${escapeHTML(item.permalink)}">
+                                    <img src="${escapeHTML(itemImage.thumbnail || itemImage.src)}" alt="${escapeHTML(item.name)}" loading="lazy">
+                                </a>
+                                <div class="cbs-rel-body">
+                                    <a class="cbs-rel-name" href="${escapeHTML(item.permalink)}">${escapeHTML(item.name)}</a>
+                                    <div class="cbs-rel-foot">
+                                        <span class="cbs-rel-price">${itemPrice}</span>
+                                        <button
+                                            type="button"
+                                            class="cbs-rel-add"
+                                            data-product-id="${item.id}"
+                                        >
+                                            + Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            section.hidden = false;
+
+            section.querySelectorAll('.cbs-rel-add').forEach((button) => {
+                button.addEventListener('click', () => {
+                    handleAdd(
+                        button,
+                        Number(button.getAttribute('data-product-id')),
+                        1,
+                        { restoreLabel: '+ Add' }
+                    );
+                });
+            });
+        }
+
+        loadRelated();
 
     } catch (error) {
         container.innerHTML = `
@@ -566,6 +795,23 @@
                 <br>Please check whether the WooCommerce Store API is accessible.
             </div>
         `;
+    }
+
+    function formatPrice(prices) {
+        if (!prices) return '';
+
+        const minorRaw = Number(prices.currency_minor_unit);
+        const minorUnit = Number.isFinite(minorRaw) ? minorRaw : 2;
+        const amount = Number(prices.price) / Math.pow(10, minorUnit);
+
+        if (!Number.isFinite(amount)) return '';
+
+        const prefix = prices.currency_prefix || `${prices.currency_symbol} `;
+
+        return `${prefix}${amount.toLocaleString(undefined, {
+            minimumFractionDigits: minorUnit,
+            maximumFractionDigits: minorUnit
+        })}`;
     }
 
     function escapeHTML(value) {
