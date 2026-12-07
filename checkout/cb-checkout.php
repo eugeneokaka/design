@@ -68,6 +68,7 @@ add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
         'billing_first_name',
         'billing_last_name',
         'billing_city',
+        'billing_address_1',
         'billing_phone',
         'billing_country',
     );
@@ -85,6 +86,15 @@ add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
     $fields['billing']['billing_city']['placeholder'] = 'Town for delivery';
     $fields['billing']['billing_city']['required']    = true;
     $fields['billing']['billing_city']['priority']    = 30;
+
+    $fields['billing']['billing_address_1'] = array(
+        'type'        => 'text',
+        'label'       => 'Building / street / estate / upcountry town',
+        'placeholder' => 'e.g. Kimathi Street, Eagle House 2nd Flr / Kilimani Wood Ave',
+        'required'    => true,
+        'class'       => array( 'form-row-wide' ),
+        'priority'    => 35,
+    );
 
     $fields['billing']['billing_phone']['label']       = 'M-Pesa phone number';
     $fields['billing']['billing_phone']['placeholder'] = 'M-Pesa phone number';
@@ -132,14 +142,228 @@ add_action( 'wp_head', function () {
 } );
 
 /* -------------------------------------------------------------------------
- * 2. Branded checkout presentation (classic checkout on /new-checkout/ only)
+ * 2. Delivery or shop pickup selection
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Delivery / pickup options and their fees (in KES).
+ *
+ * @return array
+ */
+if ( ! function_exists( 'cb_delivery_options' ) ) {
+    function cb_delivery_options() {
+        return array(
+            'cbd_free'      => array(
+                'id'        => 'shipping_method_0_cbd',
+                'title'     => 'Nairobi CBD Same-Day',
+                'detail'    => 'Free delivery for orders before 12pm',
+                'fee'       => 0,
+                'fee_label' => 'Free',
+            ),
+            'nairobi_rider' => array(
+                'id'        => 'shipping_method_0_rider',
+                'title'     => 'Nairobi Estates Rider',
+                'detail'    => 'Same-day doorstep delivery (Westlands, Kilimani, South B/C, Kasarani) · Pay on Delivery eligible',
+                'fee'       => 250,
+                'fee_label' => 'KSH 250.00',
+            ),
+            'agro_pickup'   => array(
+                'id'        => 'shipping_method_0_agro',
+                'title'     => 'Pickup: Town (Agro House)',
+                'detail'    => 'Moi Avenue, Agro House, 3rd Floor Room 9 · Ready in 2 hrs',
+                'fee'       => 0,
+                'fee_label' => 'Free',
+            ),
+            'rongai_pickup' => array(
+                'id'        => 'shipping_method_0_rongai',
+                'title'     => 'Pickup: Ongata Rongai Shop',
+                'detail'    => 'Next to Equity Bank · Mon–Sat 8am–8:30pm, Sun 9am–7pm',
+                'fee'       => 0,
+                'fee_label' => 'Free',
+            ),
+            'upcountry'     => array(
+                'id'        => 'shipping_method_0_upcountry',
+                'title'     => 'Upcountry Courier (G4S / Wells Fargo)',
+                'detail'    => '1–2 business days across Kenya (Mombasa, Kisumu, Nakuru, Eldoret)',
+                'fee'       => 450,
+                'fee_label' => 'KSH 450.00',
+            ),
+        );
+    }
+}
+
+/**
+ * Default selected delivery option.
+ *
+ * @return string
+ */
+if ( ! function_exists( 'cb_default_delivery_method' ) ) {
+    function cb_default_delivery_method() {
+        return 'nairobi_rider';
+    }
+}
+
+/**
+ * Render the "2. Delivery or Shop Pickup" section inside the checkout's
+ * right-hand details column (the native shipping area).
+ */
+if ( ! function_exists( 'cb_render_delivery_section' ) ) {
+    function cb_render_delivery_section() {
+        if ( ! cb_is_new_checkout_page() ) {
+            return;
+        }
+
+        $options = cb_delivery_options();
+        $default = cb_default_delivery_method();
+        ?>
+        <div class="woocommerce-shipping-fields">
+            <h3>2. Delivery or Shop Pickup</h3>
+
+            <ul id="shipping_method" class="woocommerce-shipping-methods">
+                <?php foreach ( $options as $key => $option ) : ?>
+                    <li>
+                        <input type="radio" name="cb_delivery_method" id="<?php echo esc_attr( $option['id'] ); ?>" value="<?php echo esc_attr( $key ); ?>" class="shipping_method" <?php checked( $key, $default ); ?>>
+                        <label for="<?php echo esc_attr( $option['id'] ); ?>">
+                            <span><?php echo esc_html( $option['title'] ); ?></span>
+                            <span class="cb-delivery-option__detail"><?php echo esc_html( $option['detail'] ); ?></span>
+                        </label>
+                        <span class="cb-delivery-option__fee"><?php echo esc_html( $option['fee_label'] ); ?></span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+
+            <div class="cb-delivery-location-slot"></div>
+        </div>
+        <?php
+    }
+}
+
+add_action( 'woocommerce_checkout_shipping', 'cb_render_delivery_section', 10 );
+
+// The native shipping form is replaced by the section above on this page.
+add_action( 'template_redirect', function () {
+    if ( cb_is_new_checkout_page() ) {
+        remove_action( 'woocommerce_checkout_shipping', 'woocommerce_checkout_shipping', 10 );
+    }
+} );
+
+/**
+ * True while WooCommerce is calculating checkout totals — either on the
+ * checkout page itself or during the wc-ajax update_order_review request.
+ *
+ * @return bool
+ */
+if ( ! function_exists( 'cb_is_checkout_calc' ) ) {
+    function cb_is_checkout_calc() {
+        if ( function_exists( 'is_checkout' ) && is_checkout()
+            && ! ( function_exists( 'is_order_received_page' ) && is_order_received_page() )
+            && ! ( function_exists( 'is_wc_endpoint_url' ) && is_wc_endpoint_url( 'order-pay' ) ) ) {
+            return true;
+        }
+
+        if ( isset( $_GET['wc-ajax'] ) ) {
+            $wc_ajax = sanitize_text_field( wp_unslash( $_GET['wc-ajax'] ) );
+            return in_array( $wc_ajax, array( 'update_order_review', 'checkout' ), true );
+        }
+
+        return false;
+    }
+}
+
+/**
+ * Read the chosen delivery method from the current request.
+ *
+ * During update_order_review the checkout fields arrive as a serialized
+ * `post_data` string, while the final place-order POST carries the field
+ * directly. No session fallback: the UI resets to the checked default on
+ * reload, so a stale session value could charge a fee the customer cannot see.
+ *
+ * @return string
+ */
+if ( ! function_exists( 'cb_get_posted_delivery_method' ) ) {
+    function cb_get_posted_delivery_method() {
+        if ( isset( $_POST['cb_delivery_method'] ) ) {
+            return sanitize_text_field( wp_unslash( $_POST['cb_delivery_method'] ) );
+        }
+
+        if ( isset( $_POST['post_data'] ) && is_string( $_POST['post_data'] ) ) {
+            $data = array();
+            parse_str( wp_unslash( $_POST['post_data'] ), $data );
+            if ( isset( $data['cb_delivery_method'] ) ) {
+                return sanitize_text_field( $data['cb_delivery_method'] );
+            }
+        }
+
+        return '';
+    }
+}
+
+/**
+ * Charge the delivery fee for the selected option.
+ */
+add_action( 'woocommerce_cart_calculate_fees', function ( $cart ) {
+    if ( is_admin() && ! wp_doing_ajax() ) {
+        return;
+    }
+
+    if ( ! cb_is_checkout_calc() ) {
+        return;
+    }
+
+    $method  = cb_get_posted_delivery_method();
+    $options = cb_delivery_options();
+
+    // Match the radio that renders as checked when nothing was submitted yet.
+    if ( '' === $method ) {
+        $method = cb_default_delivery_method();
+    }
+
+    if ( isset( $options[ $method ] ) && $options[ $method ]['fee'] > 0 ) {
+        $cart->add_fee( $options[ $method ]['title'], (float) $options[ $method ]['fee'], false );
+    }
+}, 20 );
+
+/**
+ * Validate the choice on the enhanced (JS) checkout only, so no-JS visitors
+ * still fall back to the native form.
+ */
+add_action( 'woocommerce_checkout_process', function () {
+    if ( ! cb_is_checkout_calc() ) {
+        return;
+    }
+
+    if ( isset( $_POST['cb_checkout_enhanced'] ) && empty( $_POST['cb_delivery_method'] ) ) {
+        wc_add_notice( 'Please select a delivery or shop pickup option.', 'error' );
+    }
+} );
+
+/**
+ * Store the selected option on the order.
+ */
+add_action( 'woocommerce_checkout_update_order_meta', function ( $order_id ) {
+    if ( empty( $_POST['cb_delivery_method'] ) ) {
+        return;
+    }
+
+    $method  = sanitize_text_field( wp_unslash( $_POST['cb_delivery_method'] ) );
+    $options = cb_delivery_options();
+
+    if ( isset( $options[ $method ] ) ) {
+        update_post_meta( $order_id, '_cb_delivery_method', $method );
+        update_post_meta( $order_id, '_cb_delivery_label', $options[ $method ]['title'] );
+        update_post_meta( $order_id, '_cb_delivery_fee', $options[ $method ]['fee'] );
+    }
+}, 10 );
+
+/* -------------------------------------------------------------------------
+ * 3. Branded checkout presentation (classic checkout on /new-checkout/ only)
  * ---------------------------------------------------------------------- */
 add_action( 'wp_enqueue_scripts', function () {
     if ( ! cb_is_new_checkout_page() ) {
         return;
     }
 
-    wp_register_style( 'cb-checkout-cards', false, array(), '2.1.0' );
+    wp_register_style( 'cb-checkout-cards', false, array(), '2.2.0' );
     wp_enqueue_style( 'cb-checkout-cards' );
 
     $css = <<<'CB_CHECKOUT_CSS'
@@ -229,6 +453,7 @@ form.cb-checkout-enhanced #order_review { margin: 0; }
 form.cb-checkout-enhanced .woocommerce-billing-fields > h3,
 form.cb-checkout-enhanced .woocommerce-shipping-fields > h3,
 form.cb-checkout-enhanced .woocommerce-additional-fields > h3,
+form.cb-checkout-enhanced .cb-checkout-card > h3,
 form.cb-checkout-enhanced #order_review_heading,
 form.cb-checkout-enhanced #order_review h3.cb-payment-heading {
   margin: 0 0 18px;
@@ -431,6 +656,13 @@ form.cb-checkout-enhanced .woocommerce-checkout-review-order-table .amount,
 form.cb-checkout-enhanced .woocommerce-checkout-review-order-table .woocommerce-Price-amount {
   font-variant-numeric: tabular-nums;
 }
+
+/* Delivery cost is charged as a fee, so any native shipping row is hidden. */
+form.cb-checkout-enhanced .woocommerce-shipping-totals { display: none; }
+
+/* ---------- Delivery section (server-rendered) ---------- */
+form.cb-checkout-enhanced .cb-delivery-location-slot { margin-top: 4px; }
+form.cb-checkout-enhanced .cb-delivery-location-slot #billing_address_1_field { margin-top: 14px; }
 
 /* ---------- Shipping / delivery methods (radio cards) ---------- */
 form.cb-checkout-enhanced #shipping_method,
@@ -898,7 +1130,7 @@ CB_CHECKOUT_CSS;
 
     wp_add_inline_style( 'cb-checkout-cards', $css );
 
-    wp_register_script( 'cb-checkout-phone-dialog', false, array( 'jquery', 'wc-checkout' ), '2.1.0', true );
+    wp_register_script( 'cb-checkout-phone-dialog', false, array( 'jquery', 'wc-checkout' ), '2.2.0', true );
     wp_enqueue_script( 'cb-checkout-phone-dialog' );
 
     $script = <<<'CB_CHECKOUT_DIALOG_JS'
@@ -959,23 +1191,31 @@ jQuery(function ($) {
  form.dataset.cbDialogReady = 'true';
  form.classList.add('cb-checkout-enhanced');
 
+ // Marker so the server only enforces the option when the enhanced UI ran.
+ if (!form.querySelector('input[name="cb_checkout_enhanced"]')) {
+   var enhancedMarker = document.createElement('input');
+   enhancedMarker.type = 'hidden';
+   enhancedMarker.name = 'cb_checkout_enhanced';
+   enhancedMarker.value = '1';
+   form.appendChild(enhancedMarker);
+ }
+
+ // The delivery section is printed server-side; move the address field into it.
+ function moveDeliveryAddress() {
+   var slot = form.querySelector('.cb-delivery-location-slot');
+   var addressField = form.querySelector('#billing_address_1_field');
+   if (slot && addressField && addressField.parentNode !== slot) slot.appendChild(addressField);
+ }
+
  function layout() {
    var billing = form.querySelector('.woocommerce-billing-fields');
    if (billing) {
      billing.classList.add('cb-checkout-card');
      var title = billing.querySelector('h3');
      if (title) title.textContent = '1. Your Contact Details';
-
-     // Surface delivery town as step 2 inside the same card.
-     var fieldWrap = billing.querySelector('.woocommerce-billing-fields__field-wrapper');
-     var cityField = billing.querySelector('#billing_city_field');
-     if (fieldWrap && cityField && !fieldWrap.querySelector('.cb-subheading')) {
-       var sub = document.createElement('h4');
-       sub.className = 'cb-subheading';
-       sub.textContent = '2. Delivery Town';
-       fieldWrap.insertBefore(sub, cityField);
-     }
    }
+
+   moveDeliveryAddress();
 
    var review = form.querySelector('#order_review');
    if (!review) return;
@@ -1070,6 +1310,11 @@ jQuery(function ($) {
    if (event.key === 'Escape') { event.preventDefault(); close(); return; }
    // Enter inside phone dialog is equivalent to Proceed, never an implicit form submit.
    if (event.key === 'Enter' && event.target === phone) { event.preventDefault(); proceed.click(); }
+ });
+
+ // Recalculate the delivery fee whenever the customer switches option.
+ $(form).on('change.cbDelivery', 'input[name="cb_delivery_method"]', function () {
+   $(document.body).trigger('update_checkout');
  });
 
  $(document.body).on('updated_checkout.cbPhone', function () { layout(); refreshDialogTotal(); });
